@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('terms_of_service') }} - StudentHub{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl font-bold mb-8 text-center">{{ t('terms_of_service') }}</h1>
+    
+    <div class="bg-white rounded-lg shadow-md p-8 prose max-w-none">
+        {% if lang == 'ar' %}
+        <h2>شروط الخدمة</h2>
+        <p>مرحباً بك في StudentHub. باستخدام هذه المنصة، فإنك توافق على الشروط التالية:</p>
+        
+        <h3>استخدام المنصة</h3>
+        <ul>
+            <li>يجب أن تكون طالباً في كلية العلوم لاستخدام المنصة</li>
+            <li>يُحظر مشاركة حسابك مع الآخرين</li>
+            <li>يُحظر رفع محتوى مسيء أو غير قانوني</li>
+        </ul>
+        
+        <h3>حقوق الملكية الفكرية</h3>
+        <p>جميع المحتويات المرفوعة تبقى ملكاً لأصحابها. المنصة توفر فقط مساحة للمشاركة.</p>
+        
+        <h3>المسؤولية</h3>
+        <p>المنصة غير مسؤولة عن دقة المحتوى المرفوع من قبل المستخدمين.</p>
+        {% else %}
+        <h2>Terms of Service</h2>
+        <p>Welcome to StudentHub. By using this platform, you agree to the following terms:</p>
+        
+        <h3>Platform Use</h3>
+        <ul>
+            <li>You must be a Science College student to use the platform</li>
+            <li>Sharing your account with others is prohibited</li>
+            <li>Uploading offensive or illegal content is prohibited</li>
+        </ul>
+        
+        <h3>Intellectual Property Rights</h3>
+        <p>All uploaded content remains the property of its owners. The platform only provides a space for sharing.</p>
+        
+        <h3>Liability</h3>
+        <p>The platform is not responsible for the accuracy of content uploaded by users.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

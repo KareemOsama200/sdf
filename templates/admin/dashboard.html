@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('admin_dashboard') }} - StudentHub{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-8">{{ t('admin_dashboard') }}</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-blue-500 text-white rounded-lg shadow-lg p-6">
+        <h3 class="text-lg font-bold mb-2">{{ t('total_users') }}</h3>
+        <p class="text-4xl font-bold">{{ stats.users }}</p>
+    </div>
+    <div class="bg-green-500 text-white rounded-lg shadow-lg p-6">
+        <h3 class="text-lg font-bold mb-2">{{ t('total_videos') }}</h3>
+        <p class="text-4xl font-bold">{{ stats.videos }}</p>
+    </div>
+    <div class="bg-yellow-500 text-white rounded-lg shadow-lg p-6">
+        <h3 class="text-lg font-bold mb-2">{{ t('total_files') }}</h3>
+        <p class="text-4xl font-bold">{{ stats.files }}</p>
+    </div>
+    <div class="bg-purple-500 text-white rounded-lg shadow-lg p-6">
+        <h3 class="text-lg font-bold mb-2">{{ t('total_posts') }}</h3>
+        <p class="text-4xl font-bold">{{ stats.posts }}</p>
+    </div>
+</div>
+
+{% if stats.pending_payments > 0 %}
+<div class="bg-red-100 border border-red-400 text-red-700 rounded-lg p-6 mb-8">
+    <h3 class="font-bold text-xl">⚠️ {{ t('payment_requests') }}</h3>
+    <p>{{ stats.pending_payments }} طلب في انتظار الموافقة / pending approval</p>
+    <a href="{{ url_for('admin_payments') }}" class="text-red-800 hover:underline font-bold">عرض الطلبات / View Requests →</a>
+</div>
+{% endif %}
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <h3 class="text-xl font-bold mb-4">{{ t('users') }}</h3>
+        <a href="{{ url_for('admin_users') }}" class="block bg-blue-600 text-white text-center py-3 rounded hover:bg-blue-700">
+            إدارة المستخدمين / Manage Users
+        </a>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <h3 class="text-xl font-bold mb-4">{{ t('payment_requests') }}</h3>
+        <a href="{{ url_for('admin_payments') }}" class="block bg-yellow-600 text-white text-center py-3 rounded hover:bg-yellow-700">
+            طلبات الدفع / Payment Requests
+        </a>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <h3 class="text-xl font-bold mb-4">{{ t('colleges') }}</h3>
+        <a href="{{ url_for('admin_colleges') }}" class="block bg-green-600 text-white text-center py-3 rounded hover:bg-green-700">
+            إدارة الكليات / Manage Colleges
+        </a>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <h3 class="text-xl font-bold mb-4">{{ t('departments') }}</h3>
+        <a href="{{ url_for('admin_departments') }}" class="block bg-purple-600 text-white text-center py-3 rounded hover:bg-purple-700">
+            إدارة الأقسام / Manage Departments
+        </a>
+    </div>
+</div>
+
+<div class="mt-8 bg-white rounded-lg shadow-md p-6">
+    <h3 class="text-xl font-bold mb-4">{{ t('export_csv') }}</h3>
+    <a href="{{ url_for('admin_export_users') }}" class="bg-gray-700 text-white px-6 py-3 rounded hover:bg-gray-800">
+        تصدير المستخدمين / Export Users
+    </a>
+</div>
+{% endblock %}

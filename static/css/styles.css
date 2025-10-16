@@ -1,0 +1,20 @@
+/* StudentHub Custom Styles */
+/* This file can be replaced with a built Tailwind CSS file for production */
+
+/* Basic reset and RTL support */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* For production: Install Tailwind CSS CLI and build with:
+   npx tailwindcss -o static/css/output.css --minify
+   Then replace the CDN link in base.html with:
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}">
+*/

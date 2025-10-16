@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('departments') }} - {{ t('admin') }}{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-8">{{ t('departments') }}</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <h2 class="text-xl font-bold mb-4">إضافة قسم / Add Department</h2>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <div class="mb-4">
+                <label class="block font-bold mb-2">{{ t('college') }}</label>
+                {{ form.college_id(class="w-full px-4 py-2 border rounded-lg") }}
+            </div>
+            <div class="mb-4">
+                <label class="block font-bold mb-2">الاسم بالعربية</label>
+                {{ form.name_ar(class="w-full px-4 py-2 border rounded-lg") }}
+            </div>
+            <div class="mb-4">
+                <label class="block font-bold mb-2">Name in English</label>
+                {{ form.name_en(class="w-full px-4 py-2 border rounded-lg") }}
+            </div>
+            <button type="submit" class="w-full bg-purple-600 text-white py-2 rounded hover:bg-purple-700">
+                {{ t('save') }}
+            </button>
+        </form>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <h2 class="text-xl font-bold mb-4">الأقسام / Departments</h2>
+        <div class="space-y-2">
+            {% for dept in departments %}
+            <div class="border rounded p-3">
+                <p class="font-bold">{{ dept.name_ar }}</p>
+                <p class="text-sm text-gray-600">{{ dept.name_en }}</p>
+                <p class="text-xs text-gray-500">{{ dept.college.name_ar }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

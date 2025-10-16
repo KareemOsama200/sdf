@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('home') }} - StudentHub{% endblock %}
+
+{% block content %}
+<!-- Hero Section / قسم البطل -->
+<div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-lg shadow-xl p-12 mb-12">
+    <div class="text-center">
+        <h1 class="text-5xl font-bold mb-4">{{ t('welcome') }}</h1>
+        <p class="text-xl mb-8">{{ t('welcome_desc') }}</p>
+        {% if not current_user.is_authenticated %}
+            <div class="space-x-4 {{ 'space-x-reverse' if lang == 'ar' else '' }}">
+                <a href="{{ url_for('register') }}" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 inline-block">
+                    {{ t('get_started') }}
+                </a>
+                <a href="{{ url_for('videos') }}" class="bg-blue-700 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-800 inline-block">
+                    {{ t('learn_more') }}
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Latest Videos / أحدث الفيديوهات -->
+<section class="mb-12">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-gray-800">{{ t('latest_videos') }}</h2>
+        <a href="{{ url_for('videos') }}" class="text-blue-600 hover:underline">{{ t('all') }} &rarr;</a>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for video in videos %}
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+            <div class="bg-gray-200 h-48 flex items-center justify-center">
+                {% if video.video_type == 'youtube' %}
+                    <svg class="w-16 h-16 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                {% else %}
+                    <svg class="w-16 h-16 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/>
+                    </svg>
+                {% endif %}
+            </div>
+            <div class="p-4">
+                <h3 class="font-bold text-lg mb-2 truncate">{{ video.title }}</h3>
+                <p class="text-gray-600 text-sm mb-4 line-clamp-2">{{ video.description or t('no_results') }}</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-500">{{ video.views }} {{ t('views') }}</span>
+                    <a href="{{ url_for('watch_video', id=video.id) }}" 
+                       class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                        {{ t('watch_video') }}
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Latest Files / أحدث الملفات -->
+<section class="mb-12">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-gray-800">{{ t('latest_files') }}</h2>
+        <a href="{{ url_for('files') }}" class="text-blue-600 hover:underline">{{ t('all') }} &rarr;</a>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for file in files %}
+        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-xl transition">
+            <div class="flex items-start space-x-4 {{ 'space-x-reverse' if lang == 'ar' else '' }}">
+                <div class="flex-shrink-0">
+                    <svg class="w-12 h-12 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-bold text-lg mb-2">{{ file.title }}</h3>
+                    <p class="text-gray-600 text-sm mb-3 line-clamp-2">{{ file.description or t('no_results') }}</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">{{ file.downloads }} {{ t('downloads') }}</span>
+                        {% if current_user.is_authenticated %}
+                            <a href="{{ url_for('download_file', id=file.id) }}" 
+                               class="text-blue-600 hover:underline">
+                                {{ t('download') }}
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Recent Posts / آخر المشاركات -->
+<section class="mb-12">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-gray-800">{{ t('recent_posts') }}</h2>
+        <a href="{{ url_for('community') }}" class="text-blue-600 hover:underline">{{ t('all') }} &rarr;</a>
+    </div>
+    
+    <div class="space-y-4">
+        {% for post in posts %}
+        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+            <h3 class="font-bold text-xl mb-2">
+                <a href="{{ url_for('view_post', id=post.id) }}" class="text-blue-600 hover:underline">
+                    {{ post.title }}
+                </a>
+            </h3>
+            <p class="text-gray-600 mb-3 line-clamp-2">{{ post.content }}</p>
+            <div class="flex items-center text-sm text-gray-500 space-x-4 {{ 'space-x-reverse' if lang == 'ar' else '' }}">
+                <span>{{ post.author.full_name }}</span>
+                <span>{{ post.replies.count() }} {{ t('replies') }}</span>
+                <span>{{ post.created_at.strftime('%Y-%m-%d') }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('search') }} - StudentHub{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-8">{{ t('search') }}: "{{ query }}"</h1>
+
+{% if results.videos %}
+<section class="mb-12">
+    <h2 class="text-2xl font-bold mb-4">{{ t('videos') }} ({{ results.videos|length }})</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for video in results.videos %}
+        <div class="bg-white rounded-lg shadow-md p-4">
+            <h3 class="font-bold">{{ video.title }}</h3>
+            <p class="text-sm text-gray-600 mb-2">{{ video.description[:100] if video.description else '' }}</p>
+            <a href="{{ url_for('watch_video', id=video.id) }}" class="text-blue-600 hover:underline">{{ t('watch_video') }}</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if results.files %}
+<section class="mb-12">
+    <h2 class="text-2xl font-bold mb-4">{{ t('files') }} ({{ results.files|length }})</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for file in results.files %}
+        <div class="bg-white rounded-lg shadow-md p-4">
+            <h3 class="font-bold">{{ file.title }}</h3>
+            <p class="text-sm text-gray-600 mb-2">{{ file.description[:100] if file.description else '' }}</p>
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('download_file', id=file.id) }}" class="text-green-600 hover:underline">{{ t('download') }}</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if results.posts %}
+<section class="mb-12">
+    <h2 class="text-2xl font-bold mb-4">{{ t('community') }} ({{ results.posts|length }})</h2>
+    <div class="space-y-4">
+        {% for post in results.posts %}
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="font-bold text-xl">
+                <a href="{{ url_for('view_post', id=post.id) }}" class="text-blue-600 hover:underline">{{ post.title }}</a>
+            </h3>
+            <p class="text-gray-600">{{ post.content[:200] }}...</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if not results.videos and not results.files and not results.posts %}
+<div class="text-center py-12">
+    <p class="text-gray-600 text-xl">{{ t('no_results') }}</p>
+</div>
+{% endif %}
+{% endblock %}

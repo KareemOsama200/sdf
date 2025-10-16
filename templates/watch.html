@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}{{ video.title }} - StudentHub{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6">{{ video.title }}</h1>
+    
+    <div class="bg-black rounded-lg overflow-hidden mb-6">
+        {% if video.video_type == 'youtube' %}
+            {% set video_id = video.youtube_url.split('v=')[1].split('&')[0] if 'v=' in video.youtube_url else video.youtube_url.split('/')[-1] %}
+            <iframe width="100%" height="600" 
+                    src="https://www.youtube.com/embed/{{ video_id }}" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+            </iframe>
+        {% else %}
+            <video width="100%" height="600" controls>
+                <source src="{{ url_for('static', filename='uploads/' + video.video_file) }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        {% endif %}
+    </div>
+    
+    <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+        <div class="flex justify-between items-start mb-4">
+            <div>
+                <h2 class="text-2xl font-bold">{{ video.title }}</h2>
+                <p class="text-gray-600">{{ video.views }} {{ t('views') }}</p>
+            </div>
+        </div>
+        
+        {% if video.description %}
+        <div class="border-t pt-4">
+            <p class="text-gray-700">{{ video.description }}</p>
+        </div>
+        {% endif %}
+        
+        <div class="border-t pt-4 mt-4">
+            <p class="text-sm text-gray-600">
+                {{ t('created_at') }}: {{ video.created_at.strftime('%Y-%m-%d') }}
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

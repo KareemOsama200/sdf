@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('add_video') }} - StudentHub{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <h1 class="text-3xl font-bold mb-8">{{ t('add_video') }}</h1>
+    
+    <div class="bg-white rounded-lg shadow-md p-8">
+        <form method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            
+            <div class="mb-4">
+                <label class="block text-gray-700 font-bold mb-2">{{ t('video_title') }}</label>
+                {{ form.title(class="w-full px-4 py-2 border rounded-lg") }}
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-gray-700 font-bold mb-2">{{ t('video_description') }}</label>
+                {{ form.description(class="w-full px-4 py-2 border rounded-lg", rows=4) }}
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-gray-700 font-bold mb-2">{{ t('video_type') }}</label>
+                {{ form.video_type(class="w-full px-4 py-2 border rounded-lg") }}
+            </div>
+            
+            <div class="mb-4" id="youtube-section">
+                <label class="block text-gray-700 font-bold mb-2">{{ t('youtube_url') }}</label>
+                {{ form.youtube_url(class="w-full px-4 py-2 border rounded-lg", placeholder="https://www.youtube.com/watch?v=...") }}
+            </div>
+            
+            <div class="mb-4" id="upload-section" style="display:none;">
+                <label class="block text-gray-700 font-bold mb-2">{{ t('upload_video') }}</label>
+                {{ form.video_file(class="w-full px-4 py-2 border rounded-lg") }}
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">{{ t('filter') }}</label>
+                    {{ form.category(class="w-full px-4 py-2 border rounded-lg") }}
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">Subject</label>
+                    {{ form.subject(class="w-full px-4 py-2 border rounded-lg") }}
+                </div>
+            </div>
+            
+            <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700">
+                {{ t('upload_video') }}
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById('video_type').addEventListener('change', function() {
+    if (this.value === 'youtube') {
+        document.getElementById('youtube-section').style.display = 'block';
+        document.getElementById('upload-section').style.display = 'none';
+    } else {
+        document.getElementById('youtube-section').style.display = 'none';
+        document.getElementById('upload-section').style.display = 'block';
+    }
+});
+</script>
+{% endblock %}

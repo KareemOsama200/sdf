@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('files') }} - StudentHub{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold">{{ t('files') }}</h1>
+    {% if current_user.is_authenticated %}
+    <a href="{{ url_for('add_file') }}" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+        + {{ t('add_file') }}
+    </a>
+    {% endif %}
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for file in files.items %}
+    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-xl transition">
+        <div class="flex items-start space-x-4 {{ 'space-x-reverse' if lang == 'ar' else '' }}">
+            <div class="flex-shrink-0">
+                <svg class="w-12 h-12 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/>
+                </svg>
+            </div>
+            <div class="flex-1">
+                <h3 class="font-bold text-lg mb-2">{{ file.title }}</h3>
+                <p class="text-gray-600 text-sm mb-3 line-clamp-2">{{ file.description or '' }}</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-500">{{ file.downloads }} {{ t('downloads') }}</span>
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('download_file', id=file.id) }}" 
+                       class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                        {{ t('download') }}
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if files.has_prev or files.has_next %}
+<div class="flex justify-center mt-8 space-x-2 {{ 'space-x-reverse' if lang == 'ar' else '' }}">
+    {% if files.has_prev %}
+    <a href="{{ url_for('files', page=files.prev_num) }}" class="px-4 py-2 bg-green-600 text-white rounded">{{ t('previous') }}</a>
+    {% endif %}
+    <span class="px-4 py-2">{{ files.page }} / {{ files.pages }}</span>
+    {% if files.has_next %}
+    <a href="{{ url_for('files', page=files.next_num) }}" class="px-4 py-2 bg-green-600 text-white rounded">{{ t('next') }}</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

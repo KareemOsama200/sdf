@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('premium') }} - StudentHub{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold mb-8 text-center">{{ t('become_premium') }}</h1>
+    
+    {% if current_user.is_premium %}
+    <div class="bg-gradient-to-r from-yellow-400 to-yellow-600 text-white rounded-lg shadow-xl p-12 text-center">
+        <h2 class="text-4xl font-bold mb-4">✨ {{ t('already_premium') }} ✨</h2>
+        <p class="text-xl">شكراً لدعمك المستمر / Thank you for your support!</p>
+    </div>
+    {% elif existing_request %}
+    <div class="bg-blue-100 border border-blue-400 text-blue-700 rounded-lg p-6 text-center">
+        <h2 class="text-2xl font-bold mb-2">{{ t('pending_approval') }}</h2>
+        <p>{{ t('transaction_id') }}: {{ existing_request.transaction_id }}</p>
+        <p class="text-sm mt-2">سيتم مراجعة طلبك قريباً / Your request will be reviewed soon</p>
+    </div>
+    {% else %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <h3 class="text-2xl font-bold mb-4">{{ t('premium_features') }}</h3>
+            <ul class="space-y-3">
+                <li class="flex items-start space-x-2 {{ 'space-x-reverse' if lang == 'ar' else '' }}">
+                    <span class="text-green-600">✓</span>
+                    <span>وصول غير محدود لجميع الفيديوهات / Unlimited video access</span>
+                </li>
+                <li class="flex items-start space-x-2 {{ 'space-x-reverse' if lang == 'ar' else '' }}">
+                    <span class="text-green-600">✓</span>
+                    <span>تحميل جميع الملفات / Download all files</span>
+                </li>
+                <li class="flex items-start space-x-2 {{ 'space-x-reverse' if lang == 'ar' else '' }}">
+                    <span class="text-green-600">✓</span>
+                    <span>دعم فني سريع / Priority support</span>
+                </li>
+                <li class="flex items-start space-x-2 {{ 'space-x-reverse' if lang == 'ar' else '' }}">
+                    <span class="text-green-600">✓</span>
+                    <span>محتوى حصري / Exclusive content</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <h3 class="text-2xl font-bold mb-4">{{ t('payment_methods') }}</h3>
+            <div class="space-y-4">
+                <div class="border rounded-lg p-4">
+                    <h4 class="font-bold">{{ t('vodafone_cash') }}</h4>
+                    <p class="text-sm text-gray-600">01XXXXXXXXX</p>
+                </div>
+                <div class="border rounded-lg p-4">
+                    <h4 class="font-bold">{{ t('bank_transfer') }}</h4>
+                    <p class="text-sm text-gray-600">Bank: XXX | Account: XXXX</p>
+                </div>
+                <div class="border rounded-lg p-4">
+                    <h4 class="font-bold">{{ t('visa_card') }}</h4>
+                    <p class="text-sm text-gray-600">Contact admin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow-md p-8">
+        <h3 class="text-2xl font-bold mb-6">{{ t('send_notification') }}</h3>
+        <form method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">{{ t('transaction_id') }}</label>
+                    {{ form.transaction_id(class="w-full px-4 py-2 border rounded-lg") }}
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">{{ t('payment_methods') }}</label>
+                    {{ form.payment_method(class="w-full px-4 py-2 border rounded-lg") }}
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-gray-700 font-bold mb-2">{{ t('payment_proof') }}</label>
+                {{ form.proof_image(class="w-full px-4 py-2 border rounded-lg") }}
+            </div>
+            
+            <div class="mb-6">
+                <label class="block text-gray-700 font-bold mb-2">ملاحظات / Notes</label>
+                {{ form.notes(class="w-full px-4 py-2 border rounded-lg", rows=4) }}
+            </div>
+            
+            <button type="submit" class="w-full bg-yellow-500 text-white py-3 rounded-lg font-bold hover:bg-yellow-600">
+                {{ t('send_notification') }}
+            </button>
+        </form>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

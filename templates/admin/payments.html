@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('payment_requests') }} - {{ t('admin') }}{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-8">{{ t('payment_requests') }}</h1>
+
+<div class="mb-4 flex space-x-2 {{ 'space-x-reverse' if lang == 'ar' else '' }}">
+    <a href="{{ url_for('admin_payments', status='pending') }}" 
+       class="px-4 py-2 rounded {{ 'bg-yellow-600 text-white' if status == 'pending' else 'bg-gray-200' }}">
+        Pending
+    </a>
+    <a href="{{ url_for('admin_payments', status='approved') }}" 
+       class="px-4 py-2 rounded {{ 'bg-green-600 text-white' if status == 'approved' else 'bg-gray-200' }}">
+        Approved
+    </a>
+    <a href="{{ url_for('admin_payments', status='rejected') }}" 
+       class="px-4 py-2 rounded {{ 'bg-red-600 text-white' if status == 'rejected' else 'bg-gray-200' }}">
+        Rejected
+    </a>
+    <a href="{{ url_for('admin_payments', status='all') }}" 
+       class="px-4 py-2 rounded {{ 'bg-blue-600 text-white' if status == 'all' else 'bg-gray-200' }}">
+        All
+    </a>
+</div>
+
+<div class="space-y-4">
+    {% for payment in payments.items %}
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <div class="flex justify-between items-start">
+            <div class="flex-1">
+                <h3 class="font-bold text-xl mb-2">{{ payment.user.full_name }}</h3>
+                <p class="text-gray-600">{{ t('email') }}: {{ payment.user.email }}</p>
+                <p class="text-gray-600">{{ t('transaction_id') }}: {{ payment.transaction_id }}</p>
+                <p class="text-gray-600">{{ t('payment_methods') }}: {{ payment.payment_method }}</p>
+                {% if payment.notes %}
+                <p class="text-gray-600">Notes: {{ payment.notes }}</p>
+                {% endif %}
+                <p class="text-sm text-gray-500 mt-2">{{ payment.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+            </div>
+            <div class="text-{{ 'left' if lang == 'ar' else 'right' }}">
+                {% if payment.status == 'pending' %}
+                    <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded">Pending</span>
+                    <div class="mt-4 space-y-2">
+                        <form method="POST" action="{{ url_for('admin_approve_payment', id=payment.id) }}">
+                            <button type="submit" class="w-full bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                                {{ t('approve') }}
+                            </button>
+                        </form>
+                        <form method="POST" action="{{ url_for('admin_reject_payment', id=payment.id) }}">
+                            <button type="submit" class="w-full bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+                                {{ t('reject') }}
+                            </button>
+                        </form>
+                    </div>
+                {% elif payment.status == 'approved' %}
+                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded">Approved</span>
+                {% else %}
+                    <span class="bg-red-100 text-red-800 px-3 py-1 rounded">Rejected</span>
+                {% endif %}
+            </div>
+        </div>
+        {% if payment.proof_image %}
+        <div class="mt-4">
+            <a href="{{ url_for('static', filename='uploads/' + payment.proof_image) }}" target="_blank" 
+               class="text-blue-600 hover:underline">
+                عرض إثبات الدفع / View Payment Proof
+            </a>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+{% if payments.has_prev or payments.has_next %}
+<div class="flex justify-center mt-8 space-x-2 {{ 'space-x-reverse' if lang == 'ar' else '' }}">
+    {% if payments.has_prev %}
+    <a href="{{ url_for('admin_payments', page=payments.prev_num, status=status) }}" class="px-4 py-2 bg-yellow-600 text-white rounded">{{ t('previous') }}</a>
+    {% endif %}
+    <span class="px-4 py-2">{{ payments.page }} / {{ payments.pages }}</span>
+    {% if payments.has_next %}
+    <a href="{{ url_for('admin_payments', page=payments.next_num, status=status) }}" class="px-4 py-2 bg-yellow-600 text-white rounded">{{ t('next') }}</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t('users') }} - {{ t('admin') }}{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-8">{{ t('users') }}</h1>
+
+<div class="bg-white rounded-lg shadow-md overflow-hidden">
+    <table class="w-full">
+        <thead class="bg-gray-100">
+            <tr>
+                <th class="px-6 py-3 text-{{ 'right' if lang == 'ar' else 'left' }}">ID</th>
+                <th class="px-6 py-3 text-{{ 'right' if lang == 'ar' else 'left' }}">{{ t('full_name') }}</th>
+                <th class="px-6 py-3 text-{{ 'right' if lang == 'ar' else 'left' }}">{{ t('email') }}</th>
+                <th class="px-6 py-3 text-{{ 'right' if lang == 'ar' else 'left' }}">{{ t('premium') }}</th>
+                <th class="px-6 py-3 text-{{ 'right' if lang == 'ar' else 'left' }}">{{ t('created_at') }}</th>
+                <th class="px-6 py-3 text-{{ 'right' if lang == 'ar' else 'left' }}">{{ t('actions') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users.items %}
+            <tr class="border-t">
+                <td class="px-6 py-4">{{ user.id }}</td>
+                <td class="px-6 py-4">{{ user.full_name }}</td>
+                <td class="px-6 py-4">{{ user.email }}</td>
+                <td class="px-6 py-4">
+                    {% if user.is_premium %}
+                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Premium</span>
+                    {% endif %}
+                </td>
+                <td class="px-6 py-4">{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+                <td class="px-6 py-4">
+                    {% if not user.is_protected %}
+                    <form method="POST" action="{{ url_for('admin_delete_user', id=user.id) }}" class="inline">
+                        <button type="submit" class="text-red-600 hover:underline" onclick="return confirm('{{ t('confirm') }}?')">
+                            {{ t('delete') }}
+                        </button>
+                    </form>
+                    {% else %}
+                        <span class="text-gray-400">Protected</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if users.has_prev or users.has_next %}
+<div class="flex justify-center mt-8 space-x-2 {{ 'space-x-reverse' if lang == 'ar' else '' }}">
+    {% if users.has_prev %}
+    <a href="{{ url_for('admin_users', page=users.prev_num) }}" class="px-4 py-2 bg-blue-600 text-white rounded">{{ t('previous') }}</a>
+    {% endif %}
+    <span class="px-4 py-2">{{ users.page }} / {{ users.pages }}</span>
+    {% if users.has_next %}
+    <a href="{{ url_for('admin_users', page=users.next_num) }}" class="px-4 py-2 bg-blue-600 text-white rounded">{{ t('next') }}</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
